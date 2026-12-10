@@ -38,6 +38,11 @@ export type Project = {
   sections: CaseStudySection[];
 };
 
+/**
+ * Ao adicionar um projeto, inclua também o slug em:
+ *  - vercel.json  (rewrite /projetos/:slug(...) — senão a rota dá 404 em produção)
+ *  - public/sitemap.xml
+ */
 export const projects: Project[] = [
   {
     slug: "inventario",
