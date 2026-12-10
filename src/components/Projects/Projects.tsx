@@ -5,6 +5,8 @@ import { Link } from "react-router-dom";
 import { accentStyles } from "./accent";
 import ProjectCover from "./ProjectCover";
 
+const regularCount = projects.filter((project) => !project.featured).length;
+
 const Projects = () => {
   return (
     <section id="projetos" className="relative py-20 lg:py-28">
@@ -21,6 +23,10 @@ const Projects = () => {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {projects.map((project, index) => {
             const accent = accentStyles[project.accent];
+            // Featured cards — and a lone regular card — use the full-width layout.
+            const wide =
+              project.featured ||
+              (regularCount % 2 === 1 && index === projects.length - 1);
 
             return (
               <m.article
@@ -30,21 +36,23 @@ const Projects = () => {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: index * 0.06 }}
                 className={`group relative flex flex-col overflow-hidden rounded-3xl border bg-[#070d18]/85 transition-colors hover:border-white/25 md:rounded-4xl ${accent.ring} ${accent.glow} ${
-                  project.featured ? "lg:col-span-2 lg:flex-row" : ""
+                  wide ? "lg:col-span-2 lg:flex-row" : ""
                 }`}
               >
                 <ProjectCover
                   project={project}
                   className={
-                    project.featured
-                      ? "aspect-video lg:aspect-auto lg:w-1/2"
+                    wide
+                      ? project.cover
+                        ? "aspect-video lg:w-1/2 lg:self-center"
+                        : "aspect-video lg:aspect-auto lg:w-1/2"
                       : "aspect-video"
                   }
                 />
 
                 <div
                   className={`flex flex-1 flex-col gap-4 p-5 sm:p-7 ${
-                    project.featured ? "lg:justify-center lg:p-10" : ""
+                    wide ? "lg:justify-center lg:p-10" : ""
                   }`}
                 >
                   <div className="flex flex-wrap items-center gap-2 text-xs">
