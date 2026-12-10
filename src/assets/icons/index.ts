@@ -1,4 +1,4 @@
-export { default as Logo } from "./logo.svg?react";
+export { default as Logo } from "./Logo";
 export { default as GitHub } from "./github.svg?react";
 export { default as Linkedin } from "./linkedin.svg?react";
 export { default as Gmail } from "./gmail.svg?react";
