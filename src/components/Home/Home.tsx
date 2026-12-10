@@ -81,7 +81,8 @@ const Home = () => {
     },
     {
       text: "BAIXE MEU CURRÍCULO",
-      link: "https://drive.google.com/u/0/uc?id=1oKfH8cAR7jaV5iW8pzymnTOtrbc4nRYQ&export=download",
+      link: "/curriculo-gabriel-boff-raupp.pdf",
+      download: true,
       icon: <Download />,
     },
   ];
@@ -167,6 +168,7 @@ const Home = () => {
                 whileTap={{ scale: 0.85 }}
                 className="w-full rounded-xl bg-indigo-500 p-3 text-center text-sm tracking-[0.14rem] text-code-props shadow-glow-strong duration-200 sm:text-xs sm:tracking-wider"
                 href={button.link}
+                download={button.download ? "" : undefined}
                 key={i}
               >
                 <div className="flex items-center justify-center gap-2">
