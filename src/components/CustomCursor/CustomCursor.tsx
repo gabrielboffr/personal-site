@@ -6,21 +6,20 @@ const interactiveSelector =
 const CustomCursor = () => {
   const innerRef = useRef<HTMLDivElement | null>(null);
   const outerRef = useRef<HTMLDivElement | null>(null);
-  const [enabled, setEnabled] = useState(false);
+  const [enabled] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      !window.matchMedia("(pointer: coarse)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   const [isHovering, setIsHovering] = useState(false);
   const [isPressed, setIsPressed] = useState(false);
 
   useEffect(() => {
-    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (isCoarsePointer || prefersReducedMotion) {
+    if (!enabled) {
       return;
     }
 
-    setEnabled(true);
     document.body.classList.add("custom-cursor-enabled");
 
     let mouseX = window.innerWidth / 2;
@@ -67,7 +66,7 @@ const CustomCursor = () => {
       window.removeEventListener("mouseup", onMouseUp);
       document.body.classList.remove("custom-cursor-enabled");
     };
-  }, []);
+  }, [enabled]);
 
   if (!enabled) {
     return null;

@@ -1,6 +1,6 @@
 declare module "*.svg?react" {
-  import React = require("react");
-  const ReactComponent: React.FC<React.SVGProps<SVGSVGElement>>;
+  import type { FC, SVGProps } from "react";
+  const ReactComponent: FC<SVGProps<SVGSVGElement>>;
   export default ReactComponent;
 }
 
