@@ -1,6 +1,6 @@
 import { Logo } from "@/assets";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { m, useScroll, useMotionValueEvent } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navItems = ["Sobre", "Experiência", "Tecnologias", "Contato"];
@@ -81,7 +81,7 @@ const Navbar = () => {
   }, [sectionIds]);
 
   return (
-    <motion.nav
+    <m.nav
       initial={false}
       animate={{
         backgroundColor: scrolled ? "transparent" : "rgba(5, 5, 5, 0)",
@@ -91,7 +91,7 @@ const Navbar = () => {
       transition={{ duration: 0.3, ease: "easeOut" }}
       className="fixed left-0 -my-4 z-50 flex w-full justify-between bg-transparent px-4 py-4 text-slate-100 sm:-mx-6 sm:px-6 md:-mx-8 md:px-8 lg:px-14"
     >
-      <a href="#">
+      <a href="/#" aria-label="Voltar ao início">
         <Logo
           height={scrolled ? 30 : 38}
           className="duration-600 md:hover:h-11.5"
@@ -159,7 +159,7 @@ const Navbar = () => {
           </div>
         </div>
       )}
-    </motion.nav>
+    </m.nav>
   );
 };
 

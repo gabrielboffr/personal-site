@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   BriefcaseBusiness,
   Building2,
@@ -73,12 +73,12 @@ const Experience = () => {
         aria-hidden
         className="pointer-events-none absolute inset-0 hidden lg:block"
       >
-        <motion.div
+        <m.div
           className="absolute -left-32 top-14 h-104 w-104 rounded-full bg-cyan-400/7 blur-[140px]"
           animate={{ opacity: [0.12, 0.2, 0.12], scale: [0.96, 1.05, 0.96] }}
           transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
         />
-        <motion.div
+        <m.div
           className="absolute -right-32 bottom-10 h-104 w-104 rounded-full bg-blue-500/7 blur-[140px]"
           animate={{ opacity: [0.12, 0.2, 0.12], scale: [0.96, 1.05, 0.96] }}
           transition={{
@@ -108,7 +108,7 @@ const Experience = () => {
             const isLeft = index % 2 === 0;
 
             return (
-              <motion.div
+              <m.div
                 key={index}
                 initial={{ opacity: 0, y: 35 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -122,7 +122,7 @@ const Experience = () => {
                 >
                   <div className="absolute inset-0 rounded-3xl bg-[linear-gradient(to_right,rgba(59,130,246,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(59,130,246,0.04)_1px,transparent_1px)] bg-size-[26px_26px]" />
 
-                  <motion.div
+                  <m.div
                     className="absolute -left-20 top-1/2 h-56 w-56 -translate-y-1/2 rounded-full bg-cyan-400/7 blur-3xl"
                     animate={{
                       opacity: [0.04, 0.1, 0.04],
@@ -136,7 +136,7 @@ const Experience = () => {
                     }}
                   />
 
-                  <motion.div
+                  <m.div
                     className="absolute -right-20 top-1/2 h-56 w-56 -translate-y-1/2 rounded-full bg-blue-500/7 blur-3xl"
                     animate={{
                       opacity: [0.04, 0.1, 0.04],
@@ -151,7 +151,7 @@ const Experience = () => {
                   />
                 </div>
 
-                <motion.div
+                <m.div
                   aria-hidden
                   className={
                     isLeft
@@ -170,7 +170,7 @@ const Experience = () => {
                   }}
                 />
 
-                <motion.div
+                <m.div
                   aria-hidden
                   className={
                     isLeft
@@ -186,7 +186,7 @@ const Experience = () => {
                   }}
                 />
 
-                <motion.div
+                <m.div
                   aria-hidden
                   className={
                     isLeft
@@ -206,7 +206,7 @@ const Experience = () => {
                 />
 
                 {[18, 44, 72].map((top, particleIndex) => (
-                  <motion.span
+                  <m.span
                     key={`${index}-particle-${particleIndex}`}
                     aria-hidden
                     className={
@@ -309,7 +309,7 @@ const Experience = () => {
                     />
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
         </div>

@@ -1,6 +1,6 @@
 import { Download, GitHub, Gmail, Linkedin, Send } from "@/assets";
 import { CodeTyping } from "@/utils/CodeTyping";
-import { motion, type Variants } from "framer-motion";
+import { m, type Variants } from "framer-motion";
 
 const Home = () => {
   const heroContainer: Variants = {
@@ -108,7 +108,7 @@ const Home = () => {
   ];
 
   return (
-    <motion.section
+    <m.section
       variants={heroContainer}
       initial="hidden"
       animate="visible"
@@ -118,22 +118,22 @@ const Home = () => {
         <div className="w-fit rounded-2xl border border-blue-500/50 bg-transparent px-4 py-1.5 text-nowrap text-xs font-semibold tracking-widest lg:tracking-[0.2rem] text-primary-soft shadow-glow mx-auto sm:mx-0">
           BEM VINDO AO MEU PORTFÓLIO
         </div>
-        <motion.h1
+        <m.h1
           variants={heroItem}
           initial="hidden"
           animate="visible"
           className="mb-3 text-4xl font-extrabold sm:text-5xl lg:mb-4 lg:text-7xl"
         >
           Construindo{" "}
-          <motion.span
+          <m.span
             className="bg-clip-text bg-linear-to-r from-blue-400 to-blue-900 text-transparent"
             variants={heroItem}
             initial="hidden"
             animate="visible"
           >
             Experiências Digitais
-          </motion.span>
-        </motion.h1>
+          </m.span>
+        </m.h1>
         <div className="flex w-full flex-col gap-4 lg:w-10/12">
           <p className="text-base font-medium text-white text-shadow-2xs sm:text-lg lg:text-xl lg:text-justify">
             Eu sou Gabriel Boff, desenvolvedor em formação, focado em criar
@@ -158,7 +158,7 @@ const Home = () => {
           </div>
           <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
             {buttons.map((button, i) => (
-              <motion.a
+              <m.a
                 whileHover={{
                   scale: 1.05,
                   color: "white",
@@ -173,7 +173,7 @@ const Home = () => {
                   {button.text}
                   {button.icon}
                 </div>
-              </motion.a>
+              </m.a>
             ))}
           </div>
         </div>
@@ -181,7 +181,7 @@ const Home = () => {
       <div className="order-1 w-full lg:order-2 lg:flex-1">
         <CodeTyping code={code} />
       </div>
-    </motion.section>
+    </m.section>
   );
 };
 

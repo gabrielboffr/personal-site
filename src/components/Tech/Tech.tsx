@@ -1,5 +1,5 @@
 import { Database, Layout, Server, Wrench } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { ComponentType } from "react";
 import {
   Figma as FigmaIcon,
@@ -72,12 +72,12 @@ const Tech = () => {
         aria-hidden
         className="pointer-events-none absolute inset-0 hidden lg:block"
       >
-        <motion.div
+        <m.div
           className="absolute -left-20 top-12 h-96 w-96 rounded-full bg-cyan-400/8 blur-[120px]"
           animate={{ opacity: [0.1, 0.2, 0.1], scale: [0.96, 1.04, 0.96] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
-        <motion.div
+        <m.div
           className="absolute -right-24 bottom-8 h-96 w-96 rounded-full bg-blue-500/8 blur-[120px]"
           animate={{ opacity: [0.1, 0.2, 0.1], scale: [0.96, 1.05, 0.96] }}
           transition={{
@@ -105,7 +105,7 @@ const Tech = () => {
             const StackIcon = stack.icon;
 
             return (
-              <motion.article
+              <m.article
                 key={stack.title}
                 initial={{ opacity: 0, y: 26, rotateX: 8 }}
                 whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
@@ -167,7 +167,7 @@ const Tech = () => {
                     </ul>
                   </div>
                 </div>
-              </motion.article>
+              </m.article>
             );
           })}
         </div>

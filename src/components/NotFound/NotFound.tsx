@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "react-router-dom";
 
 const NotFound = () => {
@@ -9,7 +9,7 @@ const NotFound = () => {
         <div className="absolute bottom-[-8%] right-[8%] h-72 w-72 rounded-full bg-blue-700/18 blur-3xl" />
       </div>
 
-      <motion.section
+      <m.section
         initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         transition={{ duration: 0.55, ease: "easeOut" }}
@@ -40,7 +40,7 @@ const NotFound = () => {
             IR PARA CONTATO
           </Link>
         </div>
-      </motion.section>
+      </m.section>
     </main>
   );
 };

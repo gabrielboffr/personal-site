@@ -1,5 +1,5 @@
 import graduation from "../../assets/images/graduation.avif";
-import { motion, type Variants } from "framer-motion";
+import { m, type Variants } from "framer-motion";
 import { GraduationCap, MapPin } from "lucide-react";
 
 const textVariant: Variants = {
@@ -61,7 +61,7 @@ const About = () => {
         Sobre mim
       </h1>
       <div className="flex w-full flex-col items-center justify-center gap-8 lg:flex-row lg:items-start lg:gap-16 xl:gap-24">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, scale: 0.7 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.4 }}
@@ -78,16 +78,16 @@ const About = () => {
               className="h-full w-full object-cover object-top"
             />
           </div>
-        </motion.div>
+        </m.div>
         <div className="flex w-full flex-col justify-center gap-6 lg:w-1/2 lg:gap-8">
-          <motion.div
+          <m.div
             variants={textVariant}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.35 }}
             className="relative"
           >
-            <motion.div
+            <m.div
               initial={{ width: 0, opacity: 0 }}
               whileInView={{ width: 96, opacity: 1 }}
               viewport={{ once: true }}
@@ -112,9 +112,9 @@ const About = () => {
               mercado e buscando evoluir constantemente como profissional de
               tecnologia.
             </p>
-          </motion.div>
+          </m.div>
           <div className="w-full">
-            <motion.div
+            <m.div
               variants={cardsContainer}
               initial="hidden"
               whileInView="visible"
@@ -125,7 +125,7 @@ const About = () => {
                 const Icon = card.icon;
 
                 return (
-                  <motion.div
+                  <m.div
                     key={index}
                     variants={cardVariant}
                     className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/3 p-5 shadow-[0_0_30px_rgba(59,130,246,0.08)] backdrop-blur-sm hover:border-blue-400/20 sm:p-7"
@@ -169,10 +169,10 @@ const About = () => {
                         ))}
                       </div>
                     </div>
-                  </motion.div>
+                  </m.div>
                 );
               })}
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </div>

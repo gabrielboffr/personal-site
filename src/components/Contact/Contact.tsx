@@ -3,7 +3,7 @@ import {
   GitHub as GitHubIcon,
   Logo as LogoIcon,
 } from "@/assets";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Check, Copy, ExternalLink, Mail, Send } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { ComponentType, SubmitEventHandler } from "react";
@@ -135,12 +135,12 @@ const Contact = () => {
         aria-hidden
         className="pointer-events-none absolute inset-0 hidden lg:block"
       >
-        <motion.div
+        <m.div
           className="absolute -left-20 top-14 h-88 w-88 rounded-full bg-cyan-400/8 blur-[120px]"
           animate={{ opacity: [0.08, 0.18, 0.08], scale: [0.96, 1.05, 0.96] }}
           transition={{ duration: 9.8, repeat: Infinity, ease: "easeInOut" }}
         />
-        <motion.div
+        <m.div
           className="absolute -right-20 bottom-8 h-88 w-88 rounded-full bg-blue-500/8 blur-[120px]"
           animate={{ opacity: [0.08, 0.18, 0.08], scale: [0.96, 1.06, 0.96] }}
           transition={{
@@ -164,7 +164,7 @@ const Contact = () => {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -175,7 +175,7 @@ const Contact = () => {
               const CardIcon = item.icon;
 
               return (
-                <motion.article
+                <m.article
                   key={item.title}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -244,12 +244,12 @@ const Contact = () => {
                       </button>
                     </div>
                   </div>
-                </motion.article>
+                </m.article>
               );
             })}
-          </motion.div>
+          </m.div>
 
-          <motion.form
+          <m.form
             onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -361,7 +361,7 @@ const Contact = () => {
                 {isSending ? "ENVIANDO..." : "ENVIAR AGORA"}
               </button>
             </div>
-          </motion.form>
+          </m.form>
         </div>
       </div>
     </section>
