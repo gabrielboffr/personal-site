@@ -25,7 +25,7 @@ const Experience = () => {
       title: "Assistente de T.I",
       description: [
         "Suporte ao Usuário de Informática (interno)",
-        "Manuntenção de Sistema de Arquivos Cloud",
+        "Manutenção de Sistema de Arquivos Cloud",
         "Criação de Automações",
         "Manutenção de Notebooks e Hardware",
         "Manutenção de Sistemas de Segurança",
@@ -40,7 +40,7 @@ const Experience = () => {
       description: [
         "Desenvolvimento de interfaces modernas e responsivas com base em designs do Figma",
         "Integração entre frontend e backend utilizando API GraphQL",
-        "Criação de páginas dinâmicas com CRUD (criar, listar, editar e excluir registros",
+        "Criação de páginas dinâmicas com CRUD (criar, listar, editar e excluir registros)",
         "Colaboração com equipe de produto via Notion para entender requisitos e tarefas",
         "Implementação de componentes reutilizáveis e boas práticas de UX/UI",
         "Manutenção e aprimoramento de aplicações existentes",
@@ -264,6 +264,11 @@ const Experience = () => {
                         <p className="text-base  lg:text-xl font-semibold">
                           {card.company}
                         </p>
+                      </div>
+
+                      <div className="mt-2 flex items-center gap-3 text-sm text-zinc-400 lg:hidden">
+                        <CalendarDays size={16} className="text-blue-400" />
+                        <span>{card.date}</span>
                       </div>
 
                       <ul className="mt-8 space-y-2 lg:space-y-4">
