@@ -71,19 +71,19 @@ function isRateLimited(ip: string): boolean {
 
 export default async function handler(req: NodeRequest, res: NodeResponse) {
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Metodo nao permitido." });
+    return res.status(405).json({ error: "Método não permitido." });
   }
 
   if (!resend || !contactToEmail || !contactFromEmail) {
     return res.status(500).json({
-      error: "Servidor nao configurado para envio de email.",
+      error: "Servidor não configurado para envio de email.",
     });
   }
 
   const parsed = requestSchema.safeParse(req.body);
 
   if (!parsed.success) {
-    return res.status(400).json({ error: "Dados invalidos no formulario." });
+    return res.status(400).json({ error: "Dados inválidos no formulário." });
   }
 
   const { name, email, message, company } = parsed.data;
@@ -104,7 +104,7 @@ export default async function handler(req: NodeRequest, res: NodeResponse) {
     await resend.emails.send({
       from: contactFromEmail,
       to: [contactToEmail],
-      subject: `Novo contato do portfolio - ${name}`,
+      subject: `Novo contato do portfólio - ${name}`,
       replyTo: email,
       text: `Nome: ${name}\nEmail: ${email}\n\nMensagem:\n${message}`,
     });

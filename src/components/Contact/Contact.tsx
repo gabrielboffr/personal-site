@@ -63,7 +63,12 @@ const Contact = () => {
   const [statusMessage, setStatusMessage] = useState("");
 
   const canSubmit = useMemo(() => {
-    return !isSending && name.trim() && email.trim() && message.trim();
+    return (
+      !isSending &&
+      name.trim().length >= 2 &&
+      email.trim().length > 0 &&
+      message.trim().length >= 10
+    );
   }, [isSending, name, email, message]);
 
   const handleSubmit: SubmitEventHandler<HTMLFormElement> = async (event) => {
@@ -104,7 +109,7 @@ const Contact = () => {
       setStatusMessage(
         error instanceof Error
           ? error.message
-          : "Nao foi possivel enviar agora. Tente novamente em instantes.",
+          : "Não foi possível enviar agora. Tente novamente em instantes.",
       );
     } finally {
       setIsSending(false);
@@ -117,8 +122,8 @@ const Contact = () => {
       setCopiedCard(card.title);
 
       window.setTimeout(() => {
-        setCopiedCard((current) => (current === card.title ? current : null));
-      }, 100);
+        setCopiedCard((current) => (current === card.title ? null : current));
+      }, 2000);
     } catch {
       setCopiedCard(null);
     }
@@ -210,7 +215,7 @@ const Contact = () => {
                           }
                           rel={
                             item.href.startsWith("http")
-                              ? "noreferrer"
+                              ? "noopener noreferrer"
                               : undefined
                           }
                           className="inline-flex items-center gap-1.5 rounded-lg border border-blue-300/25 bg-blue-500/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-blue-200 transition hover:bg-blue-500/20 sm:text-xs"
@@ -267,6 +272,11 @@ const Contact = () => {
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                   type="text"
+                  name="name"
+                  autoComplete="name"
+                  required
+                  minLength={2}
+                  maxLength={80}
                   placeholder="Seu nome"
                   className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-zinc-100 outline-none transition focus:border-cyan-300/45"
                 />
@@ -280,6 +290,10 @@ const Contact = () => {
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   type="email"
+                  name="email"
+                  autoComplete="email"
+                  required
+                  maxLength={120}
                   placeholder="seuemail@email.com"
                   className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-zinc-100 outline-none transition focus:border-cyan-300/45"
                 />
@@ -293,12 +307,27 @@ const Contact = () => {
                   value={message}
                   onChange={(event) => setMessage(event.target.value)}
                   rows={5}
+                  name="message"
+                  required
+                  minLength={10}
+                  maxLength={2500}
                   placeholder="Conte um pouco sobre o motivo do seu contato..."
                   className="w-full resize-none rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-zinc-100 outline-none transition focus:border-cyan-300/45"
                 />
+                <span
+                  className={`mt-1 block text-right text-xs ${
+                    message.trim().length > 0 && message.trim().length < 10
+                      ? "text-amber-300"
+                      : "text-zinc-500"
+                  }`}
+                >
+                  {message.trim().length < 10
+                    ? `mínimo de 10 caracteres (${message.trim().length}/10)`
+                    : `${message.length}/2500`}
+                </span>
               </label>
 
-              <label className="hidden" aria-hidden>
+              <label className="hidden" aria-hidden="true">
                 Company
                 <input
                   tabIndex={-1}
@@ -311,6 +340,8 @@ const Contact = () => {
 
               {statusMessage && (
                 <p
+                  role="status"
+                  aria-live="polite"
                   className={`rounded-lg px-3 py-2 text-sm font-medium ${
                     sendStatus === "success"
                       ? "border border-emerald-300/30 bg-emerald-500/10 text-emerald-200"
