@@ -1,5 +1,4 @@
 import fueltechCover from "@/assets/images/projects/fueltech.jpg";
-import gaguinhoCover from "@/assets/images/projects/gaguinho.jpg";
 
 export type ProjectLink = {
   label: string;
@@ -129,17 +128,17 @@ export const projects: Project[] = [
   {
     slug: "fueltech",
     title: "Autódromo FuelTech — conceito",
-    subtitle: "Proposta de redesign apresentada a Anderson Dick",
+    subtitle: "Proposta apresentada ao fundador da FuelTech, Anderson Dick",
     summary:
-      "Página inicial conceitual para o Autódromo FuelTech (Velopark), feita como amostra a convite do Anderson Dick para validação. Não avançou — mas foi do primeiro contato à entrega.",
+      "Meu primeiro projeto com contato real com o cliente: uma página inicial conceitual para o Autódromo FuelTech (Velopark), criada a convite do Anderson Dick, fundador da FuelTech, e entregue a ele para validação.",
     year: "2026",
     role: "Design e desenvolvimento front-end",
-    status: "Conceito entregue · não avançou",
+    status: "Conceito entregue",
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Motion", "Vercel"],
     highlights: [
       "Identidade visual inspirada em telemetria e pista",
       "Seções de experiências, galeria, eventos e CTA de ingressos",
-      "Do primeiro contato à entrega em ~6 semanas",
+      "Contato direto com Anderson Dick, do convite à entrega",
     ],
     cover: fueltechCover,
     accent: "red",
@@ -161,7 +160,7 @@ export const projects: Project[] = [
       },
       {
         date: "10/jun/2026",
-        text: "Follow-up pedindo feedback. Até hoje o projeto não seguiu adiante.",
+        text: "Follow-up com o Anderson para colher o feedback sobre a proposta.",
       },
     ],
     sections: [
@@ -169,7 +168,7 @@ export const projects: Project[] = [
         title: "Contexto",
         paragraphs: [
           "Sou fã da FuelTech e do automobilismo. Ao procurar ingressos para um evento no autódromo, senti que o site não transmitia a energia da pista. Em vez de só pensar nisso, resolvi agir: escrevi para o Anderson Dick perguntando se poderia desenvolver uma proposta.",
-          "Ele respondeu, orientou a formalizar pelo canal oficial de contato do autódromo e incentivou que eu fizesse uma amostra. Foi o empurrão que eu precisava.",
+          "Ele respondeu pessoalmente, orientou a formalizar pelo canal oficial do autódromo e me incentivou a fazer uma amostra. Ter o fundador da FuelTech abrindo espaço para um dev em formação apresentar uma ideia foi o empurrão que eu precisava — e virou meu primeiro projeto de verdade.",
         ],
       },
       {
@@ -195,60 +194,13 @@ export const projects: Project[] = [
       {
         title: "Resultado e aprendizados",
         paragraphs: [
-          "Entreguei a página inicial e fiz o follow-up, mas o projeto não avançou. Mesmo assim, foi um dos trabalhos que mais me ensinou — justamente por ter saído do papel.",
+          "Entreguei a página inicial ao Anderson e fiz o follow-up. O projeto não seguiu para produção, mas cumpriu o que eu queria: tirei uma ideia do papel, apresentei a quem decide e aprendi o ciclo completo de um projeto com cliente real — do primeiro contato à entrega.",
         ],
         bullets: [
-          "Tomar iniciativa abre portas: uma mensagem direta virou uma conversa real",
-          "Prazo combinado importa: o período de provas atrasou a entrega, e eu deveria ter comunicado antes",
+          "Tomar iniciativa abre portas: uma mensagem direta virou uma conversa real com o fundador da FuelTech",
+          "Conciliar faculdade e projeto me ensinou a planejar o escopo e comunicar prazos com o cliente",
           "Formalizar pelo canal oficial desde o início dá mais chance de a proposta chegar a quem decide",
           "Ter conteúdo real (fotos licenciadas, dados de eventos) faz tanta diferença quanto o código",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "gaguinho",
-    title: "Posto de Molas Gaguinho",
-    subtitle: "Redesign de landing page para oficina de caminhões",
-    summary:
-      "Redesign da landing page de uma oficina familiar de Três Cachoeiras (RS), fundada em 1993: identidade alinhada à marca, contato direto por WhatsApp, SEO local e imagens 52% mais leves.",
-    year: "2026",
-    role: "Design e desenvolvimento",
-    status: "Redesign concluído",
-    stack: ["HTML", "CSS", "JavaScript", "Schema.org", "SEO local"],
-    highlights: [
-      "Paleta e transições derivadas do próprio logo",
-      "WhatsApp por serviço com mensagem pré-preenchida",
-      "Imagens otimizadas: 4,4 MB → 2,1 MB",
-    ],
-    cover: gaguinhoCover,
-    accent: "sky",
-    links: [],
-    sections: [
-      {
-        title: "Ponto de partida",
-        paragraphs: [
-          "A página original era um arquivo único, com imagens puxadas de uma instalação antiga de WordPress (banners de quase 750 KB cada, sem dimensões definidas), contraste baixo e um botão “Como chegar” invisível. A primeira coisa que fiz foi salvar essa versão como linha de base, para comparar e poder voltar atrás.",
-        ],
-      },
-      {
-        title: "O que mudou",
-        bullets: [
-          "Paleta realinhada com o logo (azul royal, azul noite, azul céu e branco) e uma transição entre seções inspirada nas lâminas de mola do logo",
-          "Archivo como única família tipográfica, com larguras condensadas nos títulos",
-          "Nova ordem: serviços primeiro, depois oficina, história, galeria de trabalhos e contato",
-          "Foto real da fachada no hero, status de funcionamento ao vivo e nota do Google",
-          "Link de WhatsApp por serviço, já com mensagem pré-preenchida",
-          "Bloco de contato com mapa, rota, horários e FAQ curto",
-        ],
-      },
-      {
-        title: "Qualidade",
-        bullets: [
-          "Acessibilidade: skip link, links rotulados, foco visível, contraste AA e respeito a reduced motion",
-          "SEO local com dados estruturados AutoRepair, horários de funcionamento e Open Graph",
-          "Imagens hospedadas localmente, com variantes responsivas: de 4,4 MB para 2,1 MB",
-          "Código separado em HTML, CSS e JS, sem framework — o mais leve possível para quem acessa do celular na estrada",
         ],
       },
     ],
