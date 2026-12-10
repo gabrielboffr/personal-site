@@ -1,4 +1,4 @@
-import { Download, GitHub, Gmail, Logo, Linkedin, Send } from "@/assets";
+import { Download, GitHub, Gmail, Linkedin, Send } from "@/assets";
 import { CodeTyping } from "@/utils/CodeTyping";
 import { motion, type Variants } from "framer-motion";
 
@@ -89,23 +89,21 @@ const Home = () => {
   const socialLinks = [
     {
       icon: <Linkedin className="w-8 h-8" />,
+      label: "LinkedIn",
       link: "https://linkedin.com/in/gabrielboffr",
       animationDelay: "0s",
     },
     {
       icon: <GitHub className="w-8 h-8" />,
+      label: "GitHub",
       link: "https://github.com/gabrielboffr",
       animationDelay: "0.15s",
     },
     {
-      icon: <Logo className="w-8 h-8" />,
-      link: "#",
-      animationDelay: "0.3s",
-    },
-    {
       icon: <Gmail className="w-8 h-8" />,
+      label: "Email",
       link: "mailto:gabrielbraupp@gmail.com",
-      animationDelay: "0.5s",
+      animationDelay: "0.3s",
     },
   ];
 
@@ -146,7 +144,11 @@ const Home = () => {
               <a
                 className="social-wave rounded-2xl border border-border bg-surface/80 p-2 duration-300 hover:scale-110"
                 href={item.link}
-                target="_blank"
+                aria-label={item.label}
+                title={item.label}
+                {...(item.link.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
                 style={{ animationDelay: item.animationDelay }}
                 key={i}
               >
