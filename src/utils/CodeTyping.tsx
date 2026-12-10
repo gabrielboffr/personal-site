@@ -7,11 +7,18 @@ type Token = {
 
 type CodeLine = Token[];
 
-type Props = {
-  code: CodeLine[];
+export type TerminalCommand = {
+  command: string;
+  href: string;
+  download?: boolean;
 };
 
-export function CodeTyping({ code }: Props) {
+type Props = {
+  code: CodeLine[];
+  commands?: TerminalCommand[];
+};
+
+export function CodeTyping({ code, commands = [] }: Props) {
   const [visibleLines, setVisibleLines] = useState(0);
   const [visibleChars, setVisibleChars] = useState(0);
 
@@ -43,6 +50,8 @@ export function CodeTyping({ code }: Props) {
     return () => clearTimeout(nextLineTimeout);
   }, [visibleChars, visibleLines, code.length, lineTexts]);
 
+  const isDone = visibleLines >= code.length;
+
   function renderTypedLine(line: CodeLine, charsToShow: number) {
     let remaining = charsToShow;
 
@@ -71,7 +80,7 @@ export function CodeTyping({ code }: Props) {
 
         <div className="flex items-center gap-2">
           <div className="rounded-full h-3 w-3 bg-gray-800"></div>
-          <code className="text-xs text-code-props">Portfolio.tsx</code>
+          <code className="text-xs text-code-props">gabriel.ts</code>
         </div>
       </div>
 
@@ -107,6 +116,37 @@ export function CodeTyping({ code }: Props) {
               </div>
             );
           })}
+
+          {commands.length > 0 && (
+            <div
+              className={`mt-5 border-t border-white/10 pt-4 transition-opacity duration-500 sm:mt-6 ${
+                isDone ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+              aria-hidden={!isDone}
+            >
+              <p className="mb-2 select-none text-[11px] text-zinc-500 sm:text-xs">
+                {"// clique em um comando"}
+              </p>
+              <nav
+                aria-label="Atalhos do terminal"
+                className="flex flex-col gap-1.5"
+              >
+                {commands.map((item) => (
+                  <a
+                    key={item.command}
+                    href={item.href}
+                    download={item.download ? "" : undefined}
+                    tabIndex={isDone ? 0 : -1}
+                    className="group/cmd flex w-fit items-center gap-2 rounded-md px-1 -mx-1 text-code-props transition-colors hover:bg-white/5 hover:text-white"
+                  >
+                    <span className="select-none text-emerald-400">❯</span>
+                    <span>{item.command}</span>
+                    <span className="hidden h-[1.1em] w-2 translate-y-0.5 bg-blue-400 group-hover/cmd:inline-block" />
+                  </a>
+                ))}
+              </nav>
+            </div>
+          )}
         </div>
       </code>
     </div>

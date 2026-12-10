@@ -1,6 +1,7 @@
 import { Download, GitHub, Gmail, Linkedin, Send } from "@/assets";
-import { CodeTyping } from "@/utils/CodeTyping";
+import { CodeTyping, type TerminalCommand } from "@/utils/CodeTyping";
 import { m, type Variants } from "framer-motion";
+import { FolderOpen } from "lucide-react";
 
 const Home = () => {
   const heroContainer: Variants = {
@@ -47,7 +48,7 @@ const Home = () => {
       { text: "role", className: "text-code-props pl-4" },
       { text: ": ", className: "text-code-props" },
       {
-        text: '"Software Engineer in Progress"',
+        text: '"Analista de Suporte @ Proxpect"',
         className: "text-code-string",
       },
       { text: ",", className: "text-code-props" },
@@ -55,7 +56,7 @@ const Home = () => {
     [
       { text: "location", className: "text-code-props pl-4" },
       { text: ": ", className: "text-code-props" },
-      { text: '"Brazil"', className: "text-code-string" },
+      { text: '"Criciúma, SC"', className: "text-code-string" },
       { text: ",", className: "text-code-props" },
     ],
     [
@@ -73,17 +74,29 @@ const Home = () => {
     ],
   ];
 
+  const commands: TerminalCommand[] = [
+    { command: "ls ./projetos", href: "#projetos" },
+    { command: "cat experiencia.md", href: "#experiencia" },
+    { command: "open curriculo.pdf", href: "/curriculo-gabriel-boff-raupp.pdf", download: true },
+    { command: "ping gabriel --contato", href: "#contato" },
+  ];
+
   const buttons = [
     {
-      text: "ENTRE EM CONTATO",
-      link: "#contato",
-      icon: <Send />,
+      text: "PROJETOS",
+      link: "#projetos",
+      icon: <FolderOpen className="h-5 w-5" />,
     },
     {
-      text: "BAIXE MEU CURRÍCULO",
+      text: "CONTATO",
+      link: "#contato",
+      icon: <Send className="h-5 w-5" />,
+    },
+    {
+      text: "CURRÍCULO",
       link: "/curriculo-gabriel-boff-raupp.pdf",
       download: true,
-      icon: <Download />,
+      icon: <Download className="h-5 w-5" />,
     },
   ];
 
@@ -117,7 +130,7 @@ const Home = () => {
     >
       <div className="order-2 flex w-full flex-col gap-2 lg:order-1 lg:flex-1">
         <div className="w-fit rounded-2xl border border-blue-500/50 bg-transparent px-4 py-1.5 text-nowrap text-xs font-semibold tracking-widest lg:tracking-[0.2rem] text-primary-soft shadow-glow mx-auto sm:mx-0">
-          BEM VINDO AO MEU PORTFÓLIO
+          BEM-VINDO AO MEU PORTFÓLIO
         </div>
         <m.h1
           variants={heroItem}
@@ -136,9 +149,11 @@ const Home = () => {
           </m.span>
         </m.h1>
         <div className="flex w-full flex-col gap-4 lg:w-10/12">
-          <p className="text-base font-medium text-white text-shadow-2xs sm:text-lg lg:text-xl lg:text-justify">
-            Eu sou Gabriel Boff, desenvolvedor em formação, focado em criar
-            aplicações web com performance, usabilidade e código limpo.
+          <p className="text-base font-medium text-white text-shadow-2xs sm:text-lg lg:text-xl">
+            Eu sou Gabriel Boff: analista de suporte na Proxpect, estudante de
+            Engenharia de Software e desenvolvedor full stack. Construo
+            interfaces e integrações com foco em performance, usabilidade e
+            código limpo.
           </p>
           <div className="flex flex-wrap gap-3 sm:gap-4">
             {socialLinks.map((item, i) => (
@@ -157,7 +172,7 @@ const Home = () => {
               </a>
             ))}
           </div>
-          <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-3">
             {buttons.map((button, i) => (
               <m.a
                 whileHover={{
@@ -166,7 +181,11 @@ const Home = () => {
                   fontWeight: "medium",
                 }}
                 whileTap={{ scale: 0.85 }}
-                className="w-full rounded-xl bg-indigo-500 p-3 text-center text-sm tracking-[0.14rem] text-code-props shadow-glow-strong duration-200 sm:text-xs sm:tracking-wider"
+                className={`w-full rounded-xl p-3 text-center text-sm tracking-[0.14rem] duration-200 sm:text-xs sm:tracking-wider ${
+                  i === 0
+                    ? "bg-indigo-500 text-white shadow-glow-strong"
+                    : "border border-indigo-400/40 bg-indigo-500/10 text-code-props"
+                }`}
                 href={button.link}
                 download={button.download ? "" : undefined}
                 key={i}
@@ -181,7 +200,7 @@ const Home = () => {
         </div>
       </div>
       <div className="order-1 w-full lg:order-2 lg:flex-1">
-        <CodeTyping code={code} />
+        <CodeTyping code={code} commands={commands} />
       </div>
     </m.section>
   );
