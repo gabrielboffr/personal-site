@@ -1,5 +1,8 @@
 {
   "rewrites": [
-    { "source": "/projetos/:slug", "destination": "/index.html" }
+    {
+      "source": "/projetos/:slug(inventario|fueltech|gaguinho)",
+      "destination": "/index.html"
+    }
   ]
 }

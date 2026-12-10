@@ -9,9 +9,11 @@ import NotFound from "./components/NotFound/NotFound";
 
 const About = lazy(() => import("./components/About/About"));
 const Experience = lazy(() => import("./components/Experience/Experience"));
+const Projects = lazy(() => import("./components/Projects/Projects"));
 const Tech = lazy(() => import("./components/Tech/Tech"));
 const Contact = lazy(() => import("./components/Contact/Contact"));
 const Footer = lazy(() => import("./components/Footer/Footer"));
+const ProjectPage = lazy(() => import("./components/ProjectPage/ProjectPage"));
 
 const SectionFallback = () => (
   <section className="mx-auto mt-8 h-24 w-full max-w-7xl animate-pulse rounded-2xl border border-white/8 bg-white/3" />
@@ -83,8 +85,21 @@ function App() {
               <Suspense fallback={<SectionFallback />}>
                 <About />
                 <Experience />
+                <Projects />
                 <Tech />
                 <Contact />
+                <Footer />
+              </Suspense>
+            </div>
+          }
+        />
+        <Route
+          path="/projetos/:slug"
+          element={
+            <div className="min-h-screen bg-gradient-dark px-4 py-4 sm:px-6 md:bg-fixed md:px-8">
+              <Navbar />
+              <Suspense fallback={<SectionFallback />}>
+                <ProjectPage />
                 <Footer />
               </Suspense>
             </div>

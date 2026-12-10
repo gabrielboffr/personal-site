@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { m, useScroll, useMotionValueEvent } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
-const navItems = ["Sobre", "Experiência", "Tecnologias", "Contato"];
+const navItems = ["Sobre", "Experiência", "Projetos", "Tecnologias", "Contato"];
 
 const getSectionId = (label: string) =>
   label
@@ -112,7 +112,7 @@ const Navbar = () => {
         {navItems.map((item) => (
           <a
             key={item}
-            href={`#${getSectionId(item)}`}
+            href={`/#${getSectionId(item)}`}
             onClick={() => {
               setActive(getSectionId(item));
               setIsMobileMenuOpen(false);
@@ -142,7 +142,7 @@ const Navbar = () => {
             {navItems.map((item) => (
               <a
                 key={`mobile-${item}`}
-                href={`#${getSectionId(item)}`}
+                href={`/#${getSectionId(item)}`}
                 onClick={() => {
                   setActive(getSectionId(item));
                   setIsMobileMenuOpen(false);
