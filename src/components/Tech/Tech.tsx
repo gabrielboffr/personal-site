@@ -67,7 +67,7 @@ const techIcons: Record<string, ComponentType<{ className?: string }>> = {
 
 const Tech = () => {
   return (
-    <section id="tecnologias" className="relative overflow-hidden py-24">
+    <section id="tecnologias" className="relative overflow-hidden py-16 lg:py-20">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 hidden lg:block"
@@ -146,16 +146,16 @@ const Tech = () => {
                   </div>
 
                   <div className="px-4 py-4 sm:px-5 md:px-6 md:py-5">
-                    <ul className="space-y-2.5">
+                    <ul className="flex flex-wrap gap-2">
                       {stack.technologies.map((tech) => {
                         const TechIcon = techIcons[tech] ?? Wrench;
 
                         return (
                           <li
                             key={tech}
-                            className="flex items-center gap-3 rounded-xl border border-white/8 bg-white/5 px-3 py-2"
+                            className="flex items-center gap-2 rounded-xl border border-white/8 bg-white/5 px-3 py-2"
                           >
-                            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md text-cyan-200">
+                            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-md text-cyan-200">
                               <TechIcon className="h-4 w-4 shrink-0" />
                             </span>
                             <span className="text-sm font-medium text-zinc-200">
