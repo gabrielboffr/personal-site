@@ -49,7 +49,7 @@ export const projects: Project[] = [
     title: "Sistema de Controle de Inventário",
     subtitle: "Gestão de ativos de TI de ponta a ponta",
     summary:
-      "Sistema full stack que substitui planilhas no controle de equipamentos de TI: quem está com cada um, desde quando e em que estado, com histórico, auditoria, etiquetas com código de barras e termos em PDF. Está no ar com dados fictícios para qualquer pessoa testar.",
+      "Sistema full stack criado no trabalho para resolver uma dor real: ninguém sabia ao certo com quem estava cada equipamento de TI. Substituiu as planilhas e trouxe rastreabilidade de verdade: quem está com cada item, desde quando e em que estado, com histórico, auditoria, etiquetas com código de barras e termos em PDF. Esta versão evoluída está no ar com dados fictícios para qualquer pessoa testar.",
     year: "2026",
     role: "Full stack — modelagem, API, front-end, regras de negócio e deploy",
     status: "No ar",
@@ -66,8 +66,9 @@ export const projects: Project[] = [
       "Neon",
     ],
     highlights: [
-      "Localizar: bipou a etiqueta com um leitor de código de barras, abriu a ficha do equipamento",
+      "Nasceu de uma dor real no trabalho e passou a ser usado no dia a dia da equipe de TI",
       "Rastreabilidade completa de equipamentos e movimentações, com auditoria de cada operação",
+      "Localizar: bipou a etiqueta com um leitor de código de barras, abriu a ficha do equipamento",
       "Termos de entrega, devolução e avaria gerados em PDF",
     ],
     cover: inventarioCover,
@@ -78,13 +79,15 @@ export const projects: Project[] = [
       {
         title: "O problema",
         paragraphs: [
-          "O controle de equipamentos de TI (notebooks, monitores, celulares, periféricos) era feito em planilhas. Na prática, isso significava dados duplicados, status desatualizado e nenhuma forma confiável de responder perguntas simples como “quem está com este notebook?” ou “quando esse monitor foi devolvido?”.",
+          "O sistema nasceu dentro da empresa onde eu trabalhava, para resolver um problema concreto da equipe de TI: faltava rastreabilidade. O controle de equipamentos (notebooks, monitores, celulares, periféricos) era feito em planilhas, e ninguém conseguia responder com segurança perguntas simples como “quem está com este notebook?” ou “quando esse monitor foi devolvido?”.",
+          "Não era um incômodo pequeno: equipamento sem dono definido é patrimônio da empresa sem controle, e cada entrega ou devolução dependia da memória de alguém e de uma planilha que podia estar desatualizada.",
         ],
         bullets: [
           "Planilhas manuais desorganizadas e difíceis de consultar",
           "Falta de rastreabilidade sobre quem possui cada equipamento",
           "Atribuições e devoluções lentas e propensas a erro",
           "Equipamentos perdidos ou não contabilizados",
+          "Nenhum registro de quem alterou o quê, nem documento assinado na entrega",
         ],
       },
       {
@@ -132,9 +135,22 @@ export const projects: Project[] = [
         ],
       },
       {
-        title: "Demonstração",
+        title: "Resultado",
         paragraphs: [
-          "O sistema foi criado para uma empresa onde trabalhei e virou projeto pessoal. A versão publicada não tem nenhum dado da empresa original: usa uma base fictícia, recriada todo dia, que qualquer pessoa pode alterar à vontade.",
+          "O sistema resolveu a dor que motivou o projeto. A equipe de TI deixou de depender das planilhas e passou a ter controle de verdade sobre os equipamentos: cada item tem dono, status e histórico, e qualquer movimentação fica registrada com data e responsável.",
+        ],
+        bullets: [
+          "Saber com quem está cada equipamento virou uma consulta de segundos, não uma investigação",
+          "Entregas e devoluções passaram a seguir um fluxo único, com termo de responsabilidade em PDF",
+          "A auditoria mostra quem fez cada alteração, o que dá segurança na hora de cobrar ou conferir",
+          "As regras de negócio impedem registros fora de ordem, então o histórico continua confiável",
+        ],
+      },
+      {
+        title: "Do trabalho para o portfólio",
+        paragraphs: [
+          "A versão usada na empresa era diferente desta. Aproveitei a base que construí lá e, como projeto pessoal, modifiquei e melhorei boa parte dela: corrigi falhas de segurança e validações, endureci as regras de negócio, tipei toda a aplicação, redesenhei a interface em torno da etiqueta de patrimônio, criei o Localizar com leitor de código de barras e publiquei tudo na nuvem.",
+          "A versão publicada não tem nenhum dado da empresa original: usa uma base fictícia, recriada todo dia, que qualquer pessoa pode alterar à vontade.",
         ],
         bullets: [
           "Três perfis de acesso para testar: administrador, operador e visualizador",
