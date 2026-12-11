@@ -1,4 +1,5 @@
 import fueltechCover from "@/assets/images/projects/fueltech.jpg";
+import inventarioCover from "@/assets/images/projects/inventario.jpg";
 
 export type ProjectLink = {
   label: string;
@@ -48,10 +49,10 @@ export const projects: Project[] = [
     title: "Sistema de Controle de Inventário",
     subtitle: "Gestão de ativos de TI de ponta a ponta",
     summary:
-      "Sistema full stack que substitui planilhas manuais no controle de equipamentos: quem tem o quê, desde quando, em que estado — com histórico, auditoria e termos em PDF gerados automaticamente.",
+      "Sistema full stack que substitui planilhas no controle de equipamentos de TI: quem está com cada um, desde quando e em que estado, com histórico, auditoria, etiquetas com código de barras e termos em PDF. Está no ar com dados fictícios para qualquer pessoa testar.",
     year: "2026",
-    role: "Full stack — modelagem, API, front-end e regras de negócio",
-    status: "Em evolução",
+    role: "Full stack — modelagem, API, front-end, regras de negócio e deploy",
+    status: "No ar",
     stack: [
       "NestJS",
       "Prisma",
@@ -61,23 +62,18 @@ export const projects: Project[] = [
       "TypeScript",
       "Tailwind CSS",
       "React PDF",
+      "Vercel",
+      "Neon",
     ],
     highlights: [
-      "Rastreabilidade completa de equipamentos e movimentações",
-      "Auditoria de todas as operações via decorator + interceptor",
+      "Localizar: bipou a etiqueta com um leitor de código de barras, abriu a ficha do equipamento",
+      "Rastreabilidade completa de equipamentos e movimentações, com auditoria de cada operação",
       "Termos de entrega, devolução e avaria gerados em PDF",
     ],
-    coverModules: [
-      "Equipamentos",
-      "Colaboradores",
-      "Movimentações",
-      "Pedidos",
-      "Auditoria",
-      "Termos PDF",
-    ],
+    cover: inventarioCover,
     accent: "blue",
     featured: true,
-    links: [],
+    links: [{ label: "Testar a demonstração", href: "https://inventario.gabrielboffr.dev" }],
     sections: [
       {
         title: "O problema",
@@ -117,10 +113,33 @@ export const projects: Project[] = [
         ],
       },
       {
+        title: "Interface",
+        paragraphs: [
+          "A identidade visual nasceu do objeto central do sistema: a etiqueta de patrimônio. Cada equipamento ganha uma etiqueta com código de barras Code 39 gerado a partir do número de série, que aparece nas listas, na ficha e nos termos em PDF.",
+        ],
+        bullets: [
+          "Navegação em formato de fichário: as seções são abas de pasta, e a aba aberta se funde com a página",
+          "Localizar: um campo único encontra qualquer equipamento ou pessoa de qualquer tela; com um leitor de código de barras, bipar a etiqueta abre a ficha direto",
+          "Fichas e formulários em painel lateral, histórico de cada equipamento em linha do tempo",
+          "Responsivo, com navegação pelo teclado e foco sempre visível",
+        ],
+      },
+      {
         title: "Arquitetura",
         paragraphs: [
           "Organizado por domínio (auth, equipment, collaborator, logs, orders, users, audit) seguindo Controller → Service → Repository → Prisma. DTOs com class-validator na entrada, autenticação JWT com Passport, senhas com bcrypt e rate limiting com @nestjs/throttler.",
           "A auditoria é transversal: um decorator marca as operações auditáveis e um interceptor registra quem fez o quê e quando, sem espalhar código de log pelos services.",
+        ],
+      },
+      {
+        title: "Demonstração",
+        paragraphs: [
+          "O sistema foi criado para uma empresa onde trabalhei e virou projeto pessoal. A versão publicada não tem nenhum dado da empresa original: usa uma base fictícia, recriada todo dia, que qualquer pessoa pode alterar à vontade.",
+        ],
+        bullets: [
+          "Três perfis de acesso para testar: administrador, operador e visualizador",
+          "Front e API publicados na Vercel, com banco PostgreSQL no Neon",
+          "As migrations rodam a cada deploy, e um agendamento diário restaura os dados de demonstração",
         ],
       },
     ],
