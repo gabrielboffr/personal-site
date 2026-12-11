@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    {
+      "source": "/projetos/:slug(inventario|fueltech)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/curriculo-gabriel-boff-raupp.pdf",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ]
+}
