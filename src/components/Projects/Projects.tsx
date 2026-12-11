@@ -27,6 +27,8 @@ const Projects = () => {
             const wide =
               project.featured ||
               (regularCount % 2 === 1 && index === projects.length - 1);
+            // Featured with a screenshot: full-width banner on top, text below.
+            const banner = project.featured && !!project.cover;
 
             return (
               <m.article
@@ -36,13 +38,15 @@ const Projects = () => {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: index * 0.06 }}
                 className={`group relative flex flex-col overflow-hidden rounded-3xl border bg-[#070d18]/85 transition-colors hover:border-white/25 md:rounded-4xl ${accent.ring} ${accent.glow} ${
-                  wide ? "lg:col-span-2 lg:flex-row" : ""
+                  wide ? (banner ? "lg:col-span-2" : "lg:col-span-2 lg:flex-row") : ""
                 }`}
               >
                 <ProjectCover
                   project={project}
                   className={
-                    wide
+                    banner
+                      ? "aspect-video lg:aspect-[2/1]"
+                      : wide
                       ? project.cover
                         ? "aspect-video lg:w-1/2 lg:self-center"
                         : "aspect-video lg:aspect-auto lg:w-1/2"
@@ -52,7 +56,11 @@ const Projects = () => {
 
                 <div
                   className={`flex flex-1 flex-col gap-4 p-5 sm:p-7 ${
-                    wide ? "lg:justify-center lg:p-10" : ""
+                    banner
+                      ? "lg:grid lg:grid-cols-[1.15fr_1fr] lg:gap-x-12 lg:p-10 [&>*]:lg:col-start-1 [&>ul]:lg:col-start-2 [&>ul]:lg:row-start-1 [&>ul]:lg:row-span-3 [&>ul]:lg:self-center"
+                      : wide
+                        ? "lg:justify-center lg:p-10"
+                        : ""
                   }`}
                 >
                   <div className="flex flex-wrap items-center gap-2 text-xs">
